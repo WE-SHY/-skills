@@ -1,0 +1,4 @@
+interface:
+  display_name: "潜力分镜导演 3.0"
+  short_description: "小说转即梦分镜，按戏定镜长，核对原话与跨集场记，支持 45 秒直出"
+  default_prompt: "用 $qianli 把下面的剧本写成即梦 2.0 分镜，保留原话，按表演和动作定时，每段末尾只标实际发生的打斗和音效。"

@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>@@TITLE@@ · 潜力分镜台</title>
+<style>
+*{box-sizing:border-box;letter-spacing:0}body{margin:0;background:#f7f8f6;color:#202522;font:15px/1.75 system-ui,'Microsoft YaHei',sans-serif}main{max-width:1420px;padding:32px 4% 64px;margin:auto}nav,header,h2{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}nav{border-bottom:2px solid #242d2a;padding-bottom:10px;font-weight:650}nav span,aside,small{font-size:13px;color:#53615c;font-weight:400}h1{margin:22px 0 20px;font-size:34px;line-height:1.35;overflow-wrap:anywhere}div{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(435px,100%),1fr));gap:32px}section{min-width:0}h2{font-size:20px;margin:0;border-top:4px solid #00765f;padding:10px 0}section+section h2{border-color:#ba4f2f}article{padding:18px 0;border-top:1px solid #bfc8c5}header{font-size:14px}button{border:1px solid #a8b7b3;color:#163a30;border-radius:5px;background:#fff;font:inherit;padding:7px 10px;min-width:122px;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:6px}button:hover,button:focus-visible{color:white;background:#08664e}pre{margin:16px 0 14px;white-space:pre-wrap;font:inherit;line-height:1.85;overflow-wrap:anywhere}p{margin:12px 0;padding:9px 13px;background:#e6f1eb;border-left:3px solid #20765f;font-size:14px}section+section p{background:#f8ede8;border-color:#ba4f2f}aside{margin:4px 0;overflow-wrap:anywhere}@media(max-width:600px){main{padding:18px}h1{font-size:27px}header{gap:8px}button{font-size:13px;min-width:108px}}@media print{div{display:block}button{display:none}article{break-inside:avoid}body{background:white}}
+ol{display:flex;gap:4px;padding:0;margin:0 0 14px;list-style:none;flex-wrap:wrap}li{flex:1 0 80px}li a{display:block;text-align:center;font:600 13px/30px system-ui;color:#035c49;background:#d8eee6;text-decoration:none;border-radius:3px}section+section li a{background:#f8e5dd;color:#8a3018}li a:hover,li a:focus-visible{text-decoration:underline}article{scroll-margin-top:12px}article:target{border-top:2px solid #255748}button{width:148px;max-width:100%;white-space:nowrap}button svg{flex-shrink:0}p{overflow-wrap:anywhere}svg{vertical-align:middle}pre{line-height:1.83}strong{overflow-wrap:anywhere}
+.segments li{flex:1 0 max-content;min-width:min(146px,100%);max-width:100%}.segments a{padding:0 8px;overflow-wrap:anywhere;font-variant-numeric:tabular-nums}.segments a span{display:inline-block;max-width:100%}
+</style></head>
+<body><main><nav>潜力　/　分镜台 <span>@@INFO@@</span></nav><h1>@@TITLE@@</h1><div>@@PAGE@@</div></main>
+<template id="copy-icon"><svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="14" height="14" x="8" y="8" rx="2" ry="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/></svg></template>
+<!-- Lucide Copy, ISC License
+Copyright (c) 2026 Lucide Icons and Contributors
+Permission to use, copy, modify, and/or distribute this software for any
+purpose with or without fee is hereby granted, provided that the above
+copyright notice and this permission notice appear in all copies.
+THE SOFTWARE IS PROVIDED "AS IS" AND THE AUTHOR DISCLAIMS ALL WARRANTIES
+WITH REGARD TO THIS SOFTWARE INCLUDING ALL IMPLIED WARRANTIES OF
+MERCHANTABILITY AND FITNESS. IN NO EVENT SHALL THE AUTHOR BE LIABLE FOR
+ANY SPECIAL, DIRECT, INDIRECT, OR CONSEQUENTIAL DAMAGES OR ANY DAMAGES
+WHATSOEVER RESULTING FROM LOSS OF USE, DATA OR PROFITS, WHETHER IN AN
+ACTION OF CONTRACT, NEGLIGENCE OR OTHER TORTIOUS ACTION, ARISING OUT OF
+OR IN CONNECTION WITH THE USE OR PERFORMANCE OF THIS SOFTWARE. -->
+<script>
+for(const b of document.querySelectorAll('button')){
+ const sLabel=b.querySelector('span'),label=sLabel.textContent;b.prepend(document.querySelector('#copy-icon').content.cloneNode(true));b.setAttribute('aria-live','polite');b.title='只复制模型提示词';
+ b.onclick=async()=>{
+  const p=b.closest('article').querySelector('pre');let ok=false;
+  try{await navigator.clipboard.writeText(p.textContent);ok=true}catch{
+   const r=document.createRange(),s=window.getSelection();r.selectNodeContents(p);s.removeAllRanges();s.addRange(r);
+   try{ok=document.execCommand('copy')}catch{}if(ok)s.removeAllRanges();
+  }
+  sLabel.textContent=ok?'已复制':'请手动复制';clearTimeout(b.timer);b.timer=setTimeout(()=>sLabel.textContent=label,2400);
+ };
+}
+</script></body></html>
